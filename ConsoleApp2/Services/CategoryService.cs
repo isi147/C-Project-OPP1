@@ -1,0 +1,61 @@
+﻿using ConsoleApp2.Database;
+using ConsoleApp2.Models;
+
+namespace ConsoleApp2.Services;
+
+public class CategoryService : BaseService
+{
+    public CategoryService(ShopDb shopDb) : base(shopDb)
+    {
+    }
+
+    public void AddCategory(Category category)
+    {
+        _shopDb.categories.Add(category);
+    }
+    public List<Category> GetAllCategories()
+    {
+        return _shopDb.categories;
+    }
+    public void RemoveCategory(int categoryId)
+    {
+        var categorry = _shopDb.categories.FirstOrDefault(c => c.Id == categoryId);
+        if (categorry != null)
+        {
+            _shopDb.categories.Remove(categorry);
+        }
+        else
+        {
+            Console.WriteLine("Bele category movcud deyil");
+        }
+    }
+
+    public Category CategoryUpdate(Category category)
+    {
+        var existingCategory = _shopDb.categories.FirstOrDefault(c => c.Id == category.Id);
+        if (existingCategory != null)
+        {
+            existingCategory.Name = category.Name;
+            existingCategory.Description = category.Description;
+            return existingCategory;
+        }
+        else
+        {
+            Console.WriteLine("Bele category movcud deyil");
+            return null;
+        }
+    }
+    public Category CategoryGetById(int categoryId)
+    {
+        var category = _shopDb.categories.FirstOrDefault(c => c.Id == categoryId);
+        if (category != null)
+        {
+            return category;
+        }
+        else
+        {
+            Console.WriteLine("Bele category movcud deyil");
+            return null;
+        }
+    }
+}
